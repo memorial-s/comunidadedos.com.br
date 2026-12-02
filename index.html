@@ -322,7 +322,7 @@ footer a:hover{color:#fff}
     </div>
     <div class="ph dark img" style="position:relative;background-image:url(fotos/foto04.JPG)">
       <span>FOTO PRINCIPAL</span>
-      <div class="cap">Mural “Viva Comunidade do S” · </div>
+      <div class="cap">Mural “Viva Comunidade do S” · [ano · foto de …]</div>
     </div>
   </div>
 
@@ -350,7 +350,7 @@ footer a:hover{color:#fff}
     <div class="index" id="index"></div>
   </div>
 </div>
-  
+
 <!-- ============ 2. A COMUNIDADE ============ -->
 <div class="page" id="comunidade">
   <div class="phead"><div class="wrap">
@@ -378,12 +378,13 @@ footer a:hover{color:#fff}
     <p>Entrevistas e relatos de moradores que guardam a memória do S. Cada voz é um pedaço dessa história.</p>
   </div></div>
   <section><div class="wrap">
-    <!-- VÍDEO:  -->
+    <!-- VÍDEO: troque CODIGO_DO_VIDEO pelo código do seu vídeo no YouTube -->
     <div style="margin-bottom:60px">
       <span class="eyebrow">Assista</span>
       <h2 class="sec-t">Vídeo do memorial</h2>
       <div style="aspect-ratio:16/9;margin-top:20px">
-        <iframe src="https://www.youtube.com/embed/QuQxwDnX-g8" title="Vídeo do memorial" style="width:100%;height:100%;border:0" allowfullscreen></iframe>      </div>
+        <iframe src="https://youtu.be/QuQxwDnX-g8" title="Vídeo do memorial" style="width:100%;height:100%;border:0" allowfullscreen></iframe> title="Vídeo do memorial" style="width:100%;height:100%;border:0" allowfullscreen></iframe>
+      </div>
     </div>
     <div class="voices" id="voices"></div>
     <div style="margin-top:80px">
@@ -415,8 +416,8 @@ footer a:hover{color:#fff}
       <h2 class="sec-t">O mesmo lugar, outro tempo</h2>
       <p class="lead">Arraste para comparar. Use duas fotos tiradas do mesmo ângulo.</p>
       <div class="ba" id="ba">
-        <div class="ph dark"><span>FOTO ANTIGA · </span></div>
-        <div class="ph after"><span>FOTO ATUAL · </span></div>
+        <div class="ph dark"><span>FOTO ANTIGA · [lugar, ano]</span></div>
+        <div class="ph after"><span>FOTO ATUAL · [lugar, ano]</span></div>
         <div class="lbl" style="left:16px">Antes</div><div class="lbl" style="right:16px">Depois</div>
         <div class="line" id="baLine"></div>
         <input type="range" min="0" max="100" value="50" id="baRange" aria-label="Comparar antes e depois">
@@ -489,7 +490,7 @@ footer a:hover{color:#fff}
     </div>
     <div class="today" id="today"></div>
     <div class="feature">
-      <div class="ph dark" style="min-height:320px"><span>FOTO DA OBRA · </span></div>
+      <div class="ph dark" style="min-height:320px"><span>FOTO DA OBRA · [data]</span></div>
       <div class="t">
         <span class="eyebrow">Mudanças em curso</span>
         <h3>Os 246 apartamentos</h3>
@@ -637,21 +638,12 @@ $('#index').innerHTML=idx.map((d,i)=>`<a class="idx" href="#/${d[0]}"><div class
 /* ---------- HISTÓRIA: [id, título, texto, nº da foto, legenda] ---------- */
 const caps=[
  ['roger','O bairro do Roger','[Contexto do bairro: localização em João Pessoa, origem, características e como era a região antes da comunidade.]',7,'Casas do Roger e, ao fundo, a área verde junto ao mangue · [ano · fonte]'],
- ['alto-baixo','Alto e Baixo Roger','[### **Alto e Baixo Roger — João Pessoa, PB**
-
-O bairro do Roger é um dos territórios tradicionais de João Pessoa, marcado por uma história de ocupação, transformações urbanas e manifestações culturais. Sua configuração geográfica é reconhecida pela divisão entre Alto e Baixo Roger, duas áreas que compartilham o mesmo território, mas apresentam trajetórias e características distintas.
-
-O **Alto Roger** corresponde à parte mais antiga da ocupação, próxima ao Centro e ao bairro de Tambiá. Sua paisagem reúne construções tradicionais e referências importantes da história urbana da capital paraibana.
-
-Já o **Baixo Roger** se desenvolveu em direção às áreas de mangue e às margens do Rio Sanhauá, reunindo comunidades como a Comunidade do S e a Asa Branca. Sua história é atravessada por desafios sociais e urbanos, especialmente pela presença do antigo Lixão do Roger, que funcionou entre 1958 e 2003 e marcou profundamente a vida de muitas famílias da região.
-
-Apesar das desigualdades que historicamente acompanharam essa divisão, Alto e Baixo Roger fazem parte de uma mesma história. O território também é reconhecido por suas manifestações culturais, festas populares, iniciativas comunitárias e pela força de seus moradores, que preservam e transformam a identidade do bairro ao longo das gerações.&#x20;
-
+ ['alto-baixo','Alto e Baixo Roger','[Explique a divisão entre Alto e Baixo Roger: diferenças, relação entre as partes e onde a Comunidade do S se insere.]'],
  ['formacao','Formação da Comunidade do S','A trajetória da Comunidade do S se confunde com a do antigo lixão do Roger. Ao longo dos anos, parte dos moradores construiu ali seu sustento e seus laços de vizinhança em torno da coleta e da reciclagem de materiais, criando saberes, modos de vida e redes de solidariedade próprios. [Acrescentar quando e como chegaram as primeiras famílias.]',2,'Casas da comunidade cercadas pelo mangue · [ano · fonte]'],
- ['nome','A origem do nome','[.]</p><p>Hoje, o S também virou uma pergunta aberta: <strong>para você, o S é de quê?</strong> De Saberes, de Sonhos, de Sustentabilidade, de Solidariedade, de Saúde, de Seguirmos cuidando. Cada morador preenche a letra com a sua própria resposta.'],
+ ['nome','A origem do nome','[Versão dos moradores sobre a origem do nome. Se houver mais de uma, apresente todas.]</p><p>Hoje, o S também virou uma pergunta aberta: <strong>para você, o S é de quê?</strong> De Saberes, de Sonhos, de Sustentabilidade, de Solidariedade, de Saúde, de Seguirmos cuidando. Cada morador preenche a letra com a sua própria resposta.'],
  ['lixao','O antigo lixão','Entre 1958 e 2003, durante 45 anos, o lixo de João Pessoa foi despejado a céu aberto no Roger, em cerca de 17 hectares de mangue às margens do Rio Sanhauá, perto do centro da cidade. Nos últimos anos, o lixão também recebeu resíduos de Cabedelo e Bayeux. Para muitas famílias, foi dali que veio o sustento, catando e vendendo material reciclável. [Acrescentar as memórias dos moradores sobre esse período.]',1,'Terreno aberto ao lado das casas [confirmar se é a área do antigo lixão] · [ano · fonte]'],
  ['encerramento','O encerramento do lixão','A decisão de desativar o lixão começou a ser tomada no Natal de 1997, e ele foi fechado em agosto de 2003. Parte dos antigos catadores passou a trabalhar como agentes ambientais da coleta seletiva. Mais recentemente, a prefeitura recebeu autorização da União para recuperar a área e transformá-la em um parque socioambiental. [Acrescentar como os moradores viveram essa mudança.]'],
- ['realocacoes','Realocações','[.]'],
+ ['realocacoes','Realocações','[Quais famílias foram realocadas, para onde, em que período e como isso foi vivido pela comunidade.]'],
  ['transformacoes','Principais transformações','O território vive um novo momento com a implantação do Parque Socioambiental do Roger, que busca recuperar a área do antigo lixão e transformá-la em espaço de lazer, recuperação ambiental e convivência. A mudança abre a chance de ressignificar a relação entre a comunidade e o lugar onde vive, com os moradores participando dela. [Acrescentar outras mudanças: moradia, infraestrutura, vida social.]'],
 ];
 $('#toc').innerHTML=caps.map(c=>`<a href="#" data-t="${c[0]}">${c[1]}</a>`).join('');
@@ -679,7 +671,7 @@ const vozes=[
  ['Trabalho no lixão','[Nome]','Trabalhou no lixão por [x] anos.','“[Trecho marcante do relato.]”',['Texto','Vídeo']],
  ['O Gavião','[Nome]','[Papel no Gavião].','“[Trecho marcante do relato.]”',['Áudio']],
  ['La Ursa','[Nome]','Brincante da La Ursa.','“[Trecho marcante do relato.]”',['Vídeo']],
- ['Quadrilhas juninas','','Organiza quadrilhas desde .','“”',['Texto']],
+ ['Quadrilhas juninas','[Nome]','Organiza quadrilhas desde [ano].','“[Trecho marcante do relato.]”',['Texto']],
  ['História marcante','[Nome]','[Pequeno perfil].','“[Trecho marcante do relato.]”',['Texto','Áudio']],
 ];
 $('#voices').innerHTML=vozes.map((v,i)=>`<div class="voice" data-i="${i}">${ph(0,'',`RETRATO · ${v[1]}`)}<div class="tag">${v[0]}</div><h3>${v[1]}</h3><p>${v[2]}</p><div class="fmt">${v[4].map(f=>`<span class="pill">${f}</span>`).join('')}</div></div>`).join('');
@@ -724,10 +716,10 @@ $('#baRange').oninput=e=>{const v=e.target.value;$('.ba .after').style.clipPath=
 const lugares=[
  ['Antigo lixão',155,110,'[O que era, o período de funcionamento e o que existe no local hoje.]'],
  ['Mangue',200,330,'[Relação dos moradores com o mangue: pesca, sustento, brincadeiras.]'],
- ['Lagoas e poços',460,150,'],
- ['Espaço de convivência',330,210,'[.]'],
- ['Lugar do Gavião',230,265,'[.]'],
- ['Indicado pelos moradores',520,270,']
+ ['Lagoas e poços',460,150,'[Lembranças ligadas às lagoas e poços: banho, água, encontros.]'],
+ ['Espaço de convivência',330,210,'[Onde os moradores se encontram, conversam e celebram.]'],
+ ['Lugar do Gavião',230,265,'[Local relacionado ao Gavião e sua história.]'],
+ ['Indicado pelos moradores',520,270,'[Outro lugar com significado afetivo apontado pela comunidade.]'],
 ];
 $('#pins').innerHTML=lugares.map((l,i)=>`<g class="pin" data-i="${i}" transform="translate(${l[1]},${l[2]})"><circle class="c" r="14" stroke="#fff" stroke-width="3"/><text y="5" text-anchor="middle" fill="#fff" font-size="13" font-weight="600" font-family="Inter">${i+1}</text></g>`).join('');
 $('#places').innerHTML=lugares.map((l,i)=>`<div class="place" data-i="${i}"><div class="num">${i+1}</div><div><h4>${l[0]}</h4><p>${l[3]}</p></div></div>`).join('');
