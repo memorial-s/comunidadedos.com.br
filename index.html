@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -212,7 +213,7 @@ section{padding:90px 0}
 .feature{background:var(--escuro);color:#fff;display:grid;grid-template-columns:1fr 1fr;margin-top:60px}
 .feature .t{padding:50px}
 .feature h3{color:#fff;font-size:2rem;margin:10px 0 14px}
-.feature p{color:#dfe8dc}
+.feature p{color:#dfe8dc;margin-bottom:12px}
 .feature .eyebrow{color:var(--amarelo)}
 
 /* CONTRIBUA */
@@ -339,6 +340,13 @@ footer a:hover{color:#fff}
     </div>
   </div>
 
+  <!-- TCC: troque docs/tcc.pdf pelo nome real do arquivo -->
+  <div class="wrap" style="text-align:center;padding-bottom:60px">
+    <span class="eyebrow">Trabalho acadêmico</span>
+    <h2 class="sec-t">Leia o TCC do projeto</h2>
+    <a href="docs/tcc.pdf" target="_blank" class="btn btn-p">Abrir o TCC (PDF) →</a>
+  </div>
+
   <div class="wrap" style="padding-bottom:90px">
     <div class="index" id="index"></div>
   </div>
@@ -371,6 +379,14 @@ footer a:hover{color:#fff}
     <p>Entrevistas e relatos de moradores que guardam a memória do S. Cada voz é um pedaço dessa história.</p>
   </div></div>
   <section><div class="wrap">
+    <!-- VÍDEO: troque CODIGO_DO_VIDEO pelo código do seu vídeo no YouTube -->
+    <div style="margin-bottom:60px">
+      <span class="eyebrow">Assista</span>
+      <h2 class="sec-t">Vídeo do memorial</h2>
+      <div style="aspect-ratio:16/9;margin-top:20px">
+        <iframe src="https://www.youtube.com/embed/CODIGO_DO_VIDEO" title="Vídeo do memorial" style="width:100%;height:100%;border:0" allowfullscreen></iframe>
+      </div>
+    </div>
     <div class="voices" id="voices"></div>
     <div style="margin-top:80px">
       <span class="eyebrow">Coleta em andamento</span>
@@ -479,7 +495,10 @@ footer a:hover{color:#fff}
       <div class="t">
         <span class="eyebrow">Mudanças em curso</span>
         <h3>Os 246 apartamentos</h3>
-        <p>[Explique a construção: quem será realocado, previsão de entrega, como a comunidade vê essa mudança e o que ela significa para o território.]</p>
+        <p>Localizada no bairro do Roger, em João Pessoa, a Comunidade do S carrega uma história marcada pela luta por moradia digna e melhores condições de vida.</p>
+        <p>Como parte de um processo de transformação urbana e social, estão sendo construídos 246 apartamentos, pensados para oferecer mais segurança, conforto e qualidade de vida às famílias da comunidade.</p>
+        <p>A iniciativa vai além de novas moradias: é a oportunidade de recomeçar em um espaço com melhor infraestrutura, preservando os vínculos entre os moradores e fortalecendo o sentimento de pertencimento.</p>
+        <p>O projeto simboliza um avanço na busca por uma cidade mais justa e inclusiva, onde o direito à moradia se traduz em dignidade, oportunidades e novas perspectivas para o futuro.</p>
       </div>
     </div>
     <div class="split">
@@ -566,13 +585,13 @@ footer a:hover{color:#fff}
         <a href="https://www.instagram.com/s.territoriovivo" target="_blank" class="btn btn-w" style="margin-top:20px;padding:10px 18px">Instagram @s.territoriovivo</a>
       </div>
       <div><h4>Memorial</h4><ul>
-        <li><a href="#/comunidade">A Comunidade</a></li><li><a href="#/vozes">Vozes da Comunidade</a></li><li><a href="#/fotos">Memórias em Fotos</a></li><li><a href="#/lugares">Lugares</a></li></ul></div>
+        <li><a href="#/comunidade">A Comunidade</a></li><li><a href="#/vozes">Vozes da Comunidade</a></li><li><a href="#/fotos">Memórias em Fotos</a></li><li><a href="#/lugares">Lugares</a></li><li><a href="docs/tcc.pdf" target="_blank">TCC do projeto</a></li></ul></div>
       <div><h4>Participe</h4><ul>
         <li><a href="#/cultura">Cultura e Cotidiano</a></li><li><a href="#/hoje">A Comunidade Hoje</a></li><li><a href="#/contribua">Contribua com uma memória</a></li><li>[e-mail do projeto]</li></ul></div>
     </div>
     <div class="credits">
       <div><small>Realização</small><p>Centro Universitário UNIESP<br>Comunicação Social · Publicidade e Propaganda<br>Projeto de Extensão</p></div>
-      <div><small>Professor</small><p>Arthur Maria</p></div>
+      <div><small>Professor</small><p>Arthur Maia</p></div>
       <div><small>Alunas</small><p>Bruna Gabryelly Martins<br>Maria Clara Maciel<br>Marianna Sobral</p></div>
     </div>
     <div class="fb"><span>© 2026 S de Quem Somos · Comunidade do S</span><span>Projeto Extensionista · P6</span></div>
@@ -675,6 +694,12 @@ const galeria=[
  [3,'Trabalho','Passagem de nível e carroça de recicláveis'],
  [5,'Comunidade atualmente','Encontro com a comunidade'],
  [9,'Comunidade atualmente','Moradoras durante um encontro'],
+ /* FOTOS NOVAS: coloque os arquivos na pasta "fotos" (foto11.JPG, foto12.JPG...),
+    ajuste os números e legendas, e APAGUE as barras // do começo de cada linha.
+ // [11,'Comunidade antigamente','O antigo lixão do Roger'],
+ // [12,'Lugares','O presídio'],
+ // [13,'Trabalho','Pessoas trabalhando'],
+ */
 ];
 $('#chips').innerHTML=cats.map((c,i)=>`<button class="${i?'':'on'}">${c}</button>`).join('');
 $('#gallery').innerHTML=galeria.map((g,i)=>`<div class="gi" data-c="${g[1]}" data-i="${i}"><img src="${F(g[0])}" alt="${g[2]}" loading="lazy"><small>${g[2]} · [ano · acervo de …]</small></div>`).join('');
@@ -739,10 +764,34 @@ $('#x').onclick=()=>$('#modal').classList.remove('on');
 $('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.remove('on')};
 addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').classList.remove('on')});
 
-/* ---------- FORMULÁRIO ---------- */
+/* ---------- FORMULÁRIO (envia para o Formspree) ---------- */
+const FORM_URL='https://formspree.io/f/mwlogbqq';
+
 $('#drop').onclick=()=>$('#file').click();
 $('#file').onchange=e=>{const n=e.target.files.length;$('#fname').textContent=n?`${n} arquivo(s) selecionado(s)`:'JPG, PNG, MP3, MP4'};
-$('#form').onsubmit=e=>{e.preventDefault();$('#formBody').style.display='none';$('#thanks').style.display='block'};
+$('#form').onsubmit=async e=>{
+  e.preventDefault();
+  const btn=e.target.querySelector('button[type=submit]');
+  btn.disabled=true;btn.textContent='Enviando…';
+  const fd=new FormData();
+  e.target.querySelectorAll('.f').forEach(f=>{
+    const lb=f.querySelector('label');if(!lb)return;
+    const k=lb.textContent.trim();
+    const c=f.querySelector('input:not([type=file]):not([type=radio]):not([type=checkbox]),select,textarea');
+    const r=f.querySelector('input[type=radio]:checked');
+    if(c)fd.append(k,c.value);
+    else if(r)fd.append(k,r.nextElementSibling.textContent);
+  });
+  for(const fl of $('#file').files)fd.append('arquivo',fl);
+  try{
+    const res=await fetch(FORM_URL,{method:'POST',body:fd,headers:{Accept:'application/json'}});
+    if(!res.ok)throw new Error();
+    $('#formBody').style.display='none';$('#thanks').style.display='block';
+  }catch{
+    alert('Não foi possível enviar agora. Tente de novo ou chame a equipe pelo Instagram @s.territoriovivo.');
+  }
+  btn.disabled=false;btn.textContent='Enviar minha memória';
+};
 $('#again').onclick=()=>{$('#form').reset();$('#fname').textContent='JPG, PNG, MP3, MP4';$('#formBody').style.display='block';$('#thanks').style.display='none'};
 
 go();
