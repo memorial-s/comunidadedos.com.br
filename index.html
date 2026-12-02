@@ -322,7 +322,7 @@ footer a:hover{color:#fff}
     </div>
     <div class="ph dark img" style="position:relative;background-image:url(fotos/foto04.JPG)">
       <span>FOTO PRINCIPAL</span>
-      <div class="cap">Mural “Viva Comunidade do S” · [ano · foto de …]</div>
+      <div class="cap">Mural “Viva Comunidade do S” · </div>
     </div>
   </div>
 
@@ -415,8 +415,8 @@ footer a:hover{color:#fff}
       <h2 class="sec-t">O mesmo lugar, outro tempo</h2>
       <p class="lead">Arraste para comparar. Use duas fotos tiradas do mesmo ângulo.</p>
       <div class="ba" id="ba">
-        <div class="ph dark"><span>FOTO ANTIGA · [lugar, ano]</span></div>
-        <div class="ph after"><span>FOTO ATUAL · [lugar, ano]</span></div>
+        <div class="ph dark"><span>FOTO ANTIGA · </span></div>
+        <div class="ph after"><span>FOTO ATUAL · </span></div>
         <div class="lbl" style="left:16px">Antes</div><div class="lbl" style="right:16px">Depois</div>
         <div class="line" id="baLine"></div>
         <input type="range" min="0" max="100" value="50" id="baRange" aria-label="Comparar antes e depois">
@@ -489,7 +489,7 @@ footer a:hover{color:#fff}
     </div>
     <div class="today" id="today"></div>
     <div class="feature">
-      <div class="ph dark" style="min-height:320px"><span>FOTO DA OBRA · [data]</span></div>
+      <div class="ph dark" style="min-height:320px"><span>FOTO DA OBRA · </span></div>
       <div class="t">
         <span class="eyebrow">Mudanças em curso</span>
         <h3>Os 246 apartamentos</h3>
@@ -670,7 +670,7 @@ const vozes=[
  ['Trabalho no lixão','[Nome]','Trabalhou no lixão por [x] anos.','“[Trecho marcante do relato.]”',['Texto','Vídeo']],
  ['O Gavião','[Nome]','[Papel no Gavião].','“[Trecho marcante do relato.]”',['Áudio']],
  ['La Ursa','[Nome]','Brincante da La Ursa.','“[Trecho marcante do relato.]”',['Vídeo']],
- ['Quadrilhas juninas','[Nome]','Organiza quadrilhas desde [ano].','“[Trecho marcante do relato.]”',['Texto']],
+ ['Quadrilhas juninas','','Organiza quadrilhas desde .','“”',['Texto']],
  ['História marcante','[Nome]','[Pequeno perfil].','“[Trecho marcante do relato.]”',['Texto','Áudio']],
 ];
 $('#voices').innerHTML=vozes.map((v,i)=>`<div class="voice" data-i="${i}">${ph(0,'',`RETRATO · ${v[1]}`)}<div class="tag">${v[0]}</div><h3>${v[1]}</h3><p>${v[2]}</p><div class="fmt">${v[4].map(f=>`<span class="pill">${f}</span>`).join('')}</div></div>`).join('');
