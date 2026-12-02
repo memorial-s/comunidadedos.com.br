@@ -603,7 +603,7 @@ footer a:hover{color:#fff}
 const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
 
 /* ---------- FOTOS: arquivos na pasta "fotos" ---------- */
-const F=n=>`fotos/foto${String(n).padStart(2,'0')}.JPG`;
+const F=n=>`fotos/foto${String(n).padStart(2,'0')}.JPG`.jpg`;
 function ph(n,cls='',label='',style=''){
   return `<div class="ph ${cls} ${n?'img':''}" style="${n?`background-image:url(${F(n)});`:''}${style}"><span>${label}</span></div>`;
 }
@@ -653,13 +653,13 @@ $$('.chap').forEach(c=>tocObs.observe(c));
 
 /* ---------- LINHA DO TEMPO: [ano, título, texto] ---------- */
 const tl=[
- ['[ano]','Ocupação do Roger','[Início da ocupação do bairro e divisão em Alto e Baixo Roger.]'],
+ ['Ocupação do Roger','[Início da ocupação do bairro e divisão em Alto e Baixo Roger.]'],
  ['1958','Chegada do lixão','O lixo de João Pessoa passa a ser despejado no mangue do Roger.'],
- ['[ano]','Nasce a Comunidade do S','[Chegada das primeiras famílias.]'],
- ['[ano]','Marco cultural','[Ex.: surgimento do Gavião, da La Ursa ou das quadrilhas.]'],
+ ['Nasce a Comunidade do S','[Chegada das primeiras famílias.]'],
+ ['Marco cultural','[Ex.: surgimento do Gavião, da La Ursa ou das quadrilhas.]'],
  ['2003','Encerramento do lixão','Em agosto, o lixão do Roger é desativado, depois de 45 anos.'],
- ['[ano]','Realocações','[Período das realocações de famílias.]'],
- ['[ano]','Os 246 apartamentos','[Início da construção.]'],
+ ['Realocações','[Período das realocações de famílias.]'],
+ ['Os 246 apartamentos','[Início da construção.]'],
  ['2026','S de Quem Somos','Em outubro, a campanha e o memorial começam a reunir histórias, retratos e fotografias dos moradores.'],
 ];
 $('#tl').innerHTML=tl.map(t=>`<div class="ti"><div class="box"><div class="yr">${t[0]}</div><h4>${t[1]}</h4><p>${t[2]}</p></div><div class="dot"></div></div>`).join('');
@@ -713,7 +713,7 @@ $('#baRange').oninput=e=>{const v=e.target.value;$('.ba .after').style.clipPath=
 
 /* ---------- LUGARES: [nome, x, y, texto] ---------- */
 const lugares=[
- ['Antigo lixão',155,110,'[O que era, o período de funcionamento e o que existe no local hoje.]'],
+ ['Antigo lixão',155,110],
  ['Mangue',200,330,'[Relação dos moradores com o mangue: pesca, sustento, brincadeiras.]'],
  ['Lagoas e poços',460,150,'[Lembranças ligadas às lagoas e poços: banho, água, encontros.]'],
  ['Espaço de convivência',330,210,'[Onde os moradores se encontram, conversam e celebram.]'],
