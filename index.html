@@ -682,22 +682,31 @@ $$('.voice').forEach(el=>el.onclick=()=>{
 /* ---------- GALERIA: [nº da foto, categoria, legenda] ---------- */
 const cats=['Todas','Comunidade antigamente','Famílias','Infância','Festas','Trabalho','Futebol','Lugares','Comunidade atualmente'];
 const galeria=[
- [4,'Comunidade atualmente','Mural “Viva Comunidade do S”'],
- [2,'Lugares','Casas no meio do mangue'],
- [6,'Lugares','O mangue e o rio, com o porto ao fundo'],
- [10,'Lugares','A lagoa e a rua de terra no fim da tarde'],
- [7,'Comunidade atualmente','Vista das casas do Roger'],
- [1,'Lugares','Terreno aberto ao lado das casas'],
- [8,'Futebol','Futebol no campo de terra'],
- [3,'Trabalho','Passagem de nível e carroça de recicláveis'],
- [5,'Comunidade atualmente','Encontro com a comunidade'],
- [9,'Comunidade atualmente','Moradoras durante um encontro'],
- /* FOTOS NOVAS: coloque os arquivos na pasta "fotos" (foto11.JPG, foto12.JPG...),
-    ajuste os números e legendas, e APAGUE as barras // do começo de cada linha.
- // [11,'Comunidade antigamente','O antigo lixão do Roger'],
- // [12,'Lugares','O presídio'],
- // [13,'Trabalho','Pessoas trabalhando'],
- */
+  [4,'Comunidade atualmente','Mural Viva Comunidade do S'],
+  [2,'Lugares','Casas no território'],
+  [6,'Lugares','O mangue e o rio'],
+  [10,'Lugares','Paisagem da comunidade'],
+  [7,'Comunidade atualmente','Vista das casas do Roger'],
+  [1,'Lugares','Território e moradia'],
+  [8,'Festas','Memórias do futebol'],
+  [3,'Trabalho','Trabalho e cotidiano'],
+  [5,'Comunidade atualmente','Encontro com a comunidade'],
+  [9,'Famílias','Moradoras durante um encontro'],
+  [11,'Festas','Desfile do Urso Gavião na Gameleira'],
+  [12,'Trabalho','Atividade e cotidiano da comunidade'],
+  [13,'Lugares','Memórias do território'],
+  [14,'Comunidade antigamente','Registros de outros tempos'],
+  [15,'Festas','Celebrações da comunidade'],
+  [16,'Trabalho','Pessoas e atividades de trabalho'],
+  [17,'Lugares','Paisagens do Roger'],
+  [18,'Famílias','Pessoas que fazem parte dessa história'],
+  [19,'Infância','Memórias da infância'],
+  [20,'Comunidade atualmente','A comunidade hoje'],
+  [21,'Trabalho','Saberes e atividades locais'],
+  [22,'Festas','Cultura e celebração'],
+  [23,'Comunidade atualmente','Registros da comunidade'],
+  [24,'Comunidade atualmente','Histórias que seguem vivas']
+];
 ];
 $('#chips').innerHTML=cats.map((c,i)=>`<button class="${i?'':'on'}">${c}</button>`).join('');
 $('#gallery').innerHTML=galeria.map((g,i)=>`<div class="gi" data-c="${g[1]}" data-i="${i}"><img src="${F(g[0])}" alt="${g[2]}" loading="lazy"><small>${g[2]} · [ano · acervo de …]</small></div>`).join('');
@@ -728,31 +737,32 @@ selPlace(0);
 
 /* ---------- CULTURA: [categoria, título, texto, grande (1/0), nº da foto] ---------- */
 const cult=[
- ['Tradição','La Ursa','[Como a La Ursa acontece no S, quem participa e desde quando.]',1,0],
- ['Festa junina','Quadrilhas juninas','[As quadrilhas da comunidade, ensaios, figurinos e apresentações.]',1,0],
- ['Identidade','Gavião','[O que é o Gavião e sua importância para a comunidade.]',0,0],
- ['Celebração','Festas','[As festas que marcam o calendário da comunidade.]',0,0],
- ['Infância','Brincadeiras','[As brincadeiras de rua de antes e de hoje.]',0,8],
- ['Modo de vida','Costumes','[Hábitos, comidas, jeitos de fazer.]',0,0],
- ['Saberes','Plantas e remédios','[Conhecimento sobre plantas medicinais e seus usos.]',0,0],
- ['Sustento','Pesca','[A pesca no mangue e no rio: técnicas e histórias.]',0,0],
- ['Território','Relação com a natureza','[Mangue, lagoas, bichos e plantas no dia a dia.]',1,6],
- ['Dia a dia','Cotidiano dos moradores','[Como é um dia comum no S.]',1,3],
+['Tradição','La Ursa','Desfile do Urso Gavião na Gameleira.',1,11],
+['Festa junina','Quadrilhas juninas','As quadrilhas e celebrações da comunidade.',1,11],
+['Identidade','Gavião','O desfile do Urso Gavião e sua importância cultural.',0,11],
+['Celebração','Festas','As festas que marcam o calendário da comunidade.',0,11],
+['Infância','Brincadeiras','Memórias da infância na comunidade.',0,8],
+['Modo de vida','Costumes','Hábitos e cotidiano dos moradores.',0,3],
+['Saberes','Plantas e remédios','Conhecimentos e saberes locais.',0,6],
+['Sustento','Pesca','A relação dos moradores com o mangue e o rio.',0,6],
+['Território','Relação com a natureza','Mangue, lagoas e áreas verdes.',1,6],
+['Dia a dia','Cotidiano dos moradores','Pessoas e atividades que fazem parte da vida no S.',1,3],
+];
 ];
 $('#cult').innerHTML=cult.map((c,i)=>`<div class="cc ${c[3]?'big':''}">${ph(c[4],i%2?'':'dark')}<div class="ov"><small>${c[0]}</small><h3>${c[1]}</h3><p>${c[2]}</p></div></div>`).join('');
 $$('.cc').forEach((el,i)=>el.onclick=()=>openModal(`${ph(cult[i][4],'dark',`FOTO · ${cult[i][1]}`,'min-height:360px')}<div class="mbody"><div class="eyebrow">${cult[i][0]}</div><h3>${cult[i][1]}</h3><p style="margin-top:14px">${cult[i][2]}</p><blockquote>“[Fala de um(a) morador(a) sobre ${cult[i][1].toLowerCase()}.]”</blockquote></div>`));
 
 /* ---------- HOJE: [título, texto, nº da foto] ---------- */
 const hoje=[
- ['Cotidiano','[Como é o dia a dia atualmente.]',3],
- ['Moradores','[Quem vive no S hoje.]',9],
- ['Crianças','[A infância na comunidade.]',8],
- ['Comércio','[Mercadinhos, bares, pequenos negócios.]',0],
- ['Natureza','[Mangue, lagoas e áreas verdes hoje.]',10],
- ['Projetos sociais','[Iniciativas que atuam na comunidade.]',5],
- ['Instituições','[Escolas, igrejas, associações, posto de saúde.]',0],
- ['Espaços de convivência','[Onde a comunidade se encontra.]',4],
- ['Mudanças','A implantação do Parque Socioambiental do Roger e a recuperação da área do antigo lixão.',0],
+['Cotidiano','O dia a dia da comunidade.',3],
+['Moradores','As pessoas que constroem a história do S.',9],
+['Crianças','A infância na comunidade.',8],
+['Comércio','Atividades e trabalho no território.',3],
+['Natureza','Mangue, lagoas e áreas verdes.',10],
+['Projetos sociais','Alunos durante o curso de informática oferecido pela Artyôga, em 2023.',12],
+['Instituições','Iniciativas e atividades que fortalecem a comunidade.',12],
+['Espaços de convivência','Lugares de encontro e convivência.',4],
+['Mudanças','A implantação do Parque Socioambiental do Roger e a recuperação da área do antigo lixão.',2],
 ];
 $('#today').innerHTML=hoje.map(h=>`<div class="td">${ph(h[2],'','FOTO ATUAL')}<h3>${h[0]}</h3><p>${h[1]}</p></div>`).join('');
 
