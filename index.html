@@ -715,10 +715,10 @@ $('#baRange').oninput=e=>{const v=e.target.value;$('.ba .after').style.clipPath=
 const lugares=[
  ['Antigo lixão',155,110,'[O que era, o período de funcionamento e o que existe no local hoje.]'],
  ['Mangue',200,330,'[Relação dos moradores com o mangue: pesca, sustento, brincadeiras.]'],
- ['Lagoas e poços',460,150,'[Lembranças ligadas às lagoas e poços: banho, água, encontros.]'],
- ['Espaço de convivência',330,210,'[Onde os moradores se encontram, conversam e celebram.]'],
- ['Lugar do Gavião',230,265,'[Local relacionado ao Gavião e sua história.]'],
- ['Indicado pelos moradores',520,270,'[Outro lugar com significado afetivo apontado pela comunidade.]'],
+ ['Lagoas e poços',460,150,'],
+ ['Espaço de convivência',330,210,'[.]'],
+ ['Lugar do Gavião',230,265,'[.]'],
+ ['Indicado pelos moradores',520,270,']
 ];
 $('#pins').innerHTML=lugares.map((l,i)=>`<g class="pin" data-i="${i}" transform="translate(${l[1]},${l[2]})"><circle class="c" r="14" stroke="#fff" stroke-width="3"/><text y="5" text-anchor="middle" fill="#fff" font-size="13" font-weight="600" font-family="Inter">${i+1}</text></g>`).join('');
 $('#places').innerHTML=lugares.map((l,i)=>`<div class="place" data-i="${i}"><div class="num">${i+1}</div><div><h4>${l[0]}</h4><p>${l[3]}</p></div></div>`).join('');
